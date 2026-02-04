@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Page</title>
+</head>
+<body>
+
+<h2>Order Products</h2>
+
+<form th:action="@{/createOrder}"
+      th:object="${orderWrapper}"
+      method="POST">
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Available Qty</th>
+            <th>Price</th>
+            <th>Order Qty</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <!-- DEFINE stat HERE -->
+        <tr th:each="product, stat : ${products}">
+
+            <td th:text="${product.productId}"></td>
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.description}"></td>
+            <td th:text="${product.quantity}"></td>
+            <td th:text="${product.price}"></td>
+
+            <input type="hidden"
+                   th:field="*{orders[__${stat.index}__].productId}"
+                   th:value="${product.productId}"/>
+
+            <td>
+                <input type="number"
+                       min="0"
+                       th:max="${product.quantity}"
+                       th:field="*{orders[__${stat.index}__].quantity}"/>
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <button type="submit">Place Order</button>
+
+</form>
+
+</body>
+</html>
